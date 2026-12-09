@@ -38,9 +38,18 @@ QUrl ContactSource::sourceUrl(const QString &value){
     return url;
 }
 QString ContactSource::dialNumber(const QString &value){
-    static const QRegularExpression uriPattern("sips?:([^@;>]+)"),formatting("[\\s()\\-.]"),valid("^[+0-9*#]{1,64}$");
-    QString number=value.trimmed();auto uri=uriPattern.match(number);
-    if(uri.hasMatch())number=uri.captured(1);
+    static const QRegularExpression uriPattern("\\Asips?:([^@;>]+)", QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression formatting("[\\s()\\-.]"),valid("^[+0-9*#]{1,64}$");
+    QString number=value.trimmed();
+    const int open=number.lastIndexOf('<');
+    if(open>=0){
+        const int close=number.indexOf('>',open+1);
+        if(close<0)return {};
+        number=number.mid(open+1,close-open-1).trimmed();
+    }
+    const auto uri=uriPattern.match(number);
+    if(uri.hasMatch())number=QUrl::fromPercentEncoding(uri.captured(1).toUtf8());
+    else if(open>=0)return {};
     number.remove(formatting);
     return valid.match(number).hasMatch()?number:QString();
 }

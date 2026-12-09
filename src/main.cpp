@@ -18,7 +18,7 @@ int main(int argc, char **argv) {
  QScopedPointer<QGuiApplication> app(Aurora::Application::application(argc, argv));
  app->setOrganizationName("ru.nighteugene"); app->setApplicationName("aurorasip");
  app->setApplicationDisplayName(QLocale().language()==QLocale::Russian ? QStringLiteral("Аврора SIP") : QStringLiteral("Aurora SIP"));
- app->setApplicationVersion("1.0.0");
+ app->setApplicationVersion(QStringLiteral(AURORA_SIP_VERSION));
  AppSettings::dataDirectory();
  Phone phone;
  qmlRegisterUncreatableType<ContactSource>("AuroraSIP",1,0,"ContactSource","Owned by AddressBook");

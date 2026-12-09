@@ -1,7 +1,7 @@
 Name: ru.nighteugene.aurorasip
 Summary: Aurora SIP — native IP phone
-Version: 1.0.0
-Release: 5
+Version: 1.0.1
+Release: 1
 License: GPL-2.0-or-later
 Source0: %{name}-%{version}.tar.xz
 

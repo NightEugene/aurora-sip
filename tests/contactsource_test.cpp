@@ -114,6 +114,11 @@ private slots:
         QVERIFY(ContactSource::parseXml("<YealinkIPPhoneDirectory/>",&rows,&error));QVERIFY(rows.isEmpty());
         QVERIFY(ContactSource::parseXml("<YealinkIPPhoneDirectory><DirectoryEntry><Telephone>850</Telephone></DirectoryEntry></YealinkIPPhoneDirectory>",&rows,&error));QCOMPARE(rows[0].toMap()["name"].toString(),QString("850"));
     }
+    void sipDialNumbers(){
+        QCOMPARE(ContactSource::dialNumber("SIPS:*21%23@pbx.example"),QString("*21#"));
+        QCOMPARE(ContactSource::dialNumber("\"sip:111@old.example\" <sip:849@pbx.example>"),QString("849"));
+        QVERIFY(ContactSource::dialNumber("other-sip:123@pbx.example").isEmpty());
+    }
     void badXml_data(){
         QTest::addColumn<QByteArray>("xml");
         QTest::newRow("html")<<QByteArray("<html><body>login</body></html>");

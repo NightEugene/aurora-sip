@@ -1,6 +1,7 @@
 TEMPLATE = app
 TARGET = ru.nighteugene.aurorasip
-VERSION = 1.0.0
+VERSION = 1.0.1
+DEFINES += AURORA_SIP_VERSION=\\\"$$VERSION\\\"
 QT += qml quick multimedia network dbus
 CONFIG += c++14 auroraapp link_pkgconfig
 DEFINES += PJ_AUTOCONF=1 PJ_IS_BIG_ENDIAN=0 PJ_IS_LITTLE_ENDIAN=1

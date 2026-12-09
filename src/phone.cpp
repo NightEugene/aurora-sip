@@ -112,9 +112,12 @@ void Phone::login(QString host,QString domain,int tlsPort,QString user,QString p
  }
  m_transportError.clear();
  if(password.isEmpty()){m_status="Пароль аккаунта не загружен";emit changed();return;}
- const auto settingsError=AccountSettings::save(host,domain,tlsPort,user,secureAudio);
- if(!settingsError.isEmpty()){m_status=settingsError;emit changed();return;}
- if(!automaticRetry){reconnect.begin();sessionPassword=QCA::SecureArray(password.toUtf8());sessionAccount=AccountSettings::profile(host,domain,tlsPort,user,secureAudio);}
+ if(!automaticRetry){
+  const auto profile=AccountSettings::profile(host,domain,tlsPort,user,secureAudio);
+  const auto settingsError=AccountSettings::save(profile);
+  if(!settingsError.isEmpty()){m_status=settingsError;emit changed();return;}
+  reconnect.begin();sessionPassword=QCA::SecureArray(password.toUtf8());sessionAccount=profile;
+ }
  m_connecting=true; m_status="Регистрация…"; emit changed();
  nativeGeneration.store(sessionGeneration.load());domainName=domain;guiSipRegistered=false;
  registrationTimeout.start();
@@ -579,6 +582,7 @@ void Phone::attemptReconnect(){
  if(!reconnect.wanted()||reconnect.blocked()||m_stopping||sipThread||initialized)return;
  if(sessionPassword.isEmpty()){reconnect.block();m_status="Для подключения нужен пароль аккаунта";emit changed();return;}
  automaticRetry=true;
+ sessionAccount=AccountSettings::withLocalAudioPreference(sessionAccount);
  login(sessionAccount.value("host").toString(),sessionAccount.value("domain").toString(),sessionAccount.value("port").toInt(),sessionAccount.value("user").toString(),QString::fromUtf8(sessionPassword.toByteArray()),sessionAccount.value("srtp").toBool());
  automaticRetry=false;
 }

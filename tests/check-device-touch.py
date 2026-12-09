@@ -11,7 +11,6 @@ def state(method):
     for key,kind,val in re.findall(r'string "([^"]+)"\s+variant\s+(boolean|int32|double|string)\s+("[^"]*"|[^\n]+)',out):
         val=val.strip();d[key]=val=='true' if kind=='boolean' else int(val) if kind=='int32' else float(val) if kind=='double' else val.strip('"')
     return d
-assert 'boolean false'")])
 assert 'boolean false' in call('CallActive')
 def check(i):
     state_now=state('UiLayout');assert state_now.get('pagerIndex')==i and state_now.get('currentTab')==i,('index',i,state_now)
